@@ -70,4 +70,13 @@ describe('插件页线上判定', () => {
     expect(page).toMatch(/normalizeThemes\(live \? rawT : \{ plugins: snapshot\.themes \}\)/);
     expect(page).not.toContain('rawP ?? snapshot');
   });
+
+  it('#18：模板把 live 传给空主题文案判据，线上与离线各用各的文案', () => {
+    const page = source('src/pages/plugins.astro');
+    expect(page).toContain('themeEmptyCopy(live, themes.length');
+    expect(page).toContain('live: P.emptyThemes');
+    expect(page).toContain('offline: P.emptyOfflineThemes');
+    expect(zh.plugins.emptyOfflineThemes).toBe('这份内置离线清单里没有主题。');
+    expect(zh.plugins.emptyOfflineThemes).not.toContain('市场还没有上架');
+  });
 });

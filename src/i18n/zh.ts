@@ -359,6 +359,7 @@ export const zh = {
     snapshotNote: '这份清单是构建时从服务端取的，最新的以客户端市场为准。',
     snapshotFallback: '构建时没连上服务端，下面是内置的离线清单。',
     emptyThemes: '主题市场还没有上架的主题。第一批在做了，上架后会出现在这里。',
+    emptyOfflineThemes: '这份内置离线清单里没有主题。',
   },
 
   changelog: {

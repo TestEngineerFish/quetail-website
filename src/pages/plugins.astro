@@ -4,7 +4,7 @@
 import Base from '../layouts/Base.astro';
 import { zh as t } from '../i18n/zh';
 import { site } from '../data/site';
-import { fetchJson, normalizePlugins, normalizeThemes } from '../lib/plugins';
+import { fetchJson, normalizePlugins, normalizeThemes, themeEmptyCopy } from '../lib/plugins';
 import snapshot from '../data/plugins-snapshot.json';
 
 const P = t.plugins;
@@ -15,6 +15,7 @@ const [rawP, rawT] = await Promise.all([
 const live = rawP !== null && rawT !== null;
 const plugins = normalizePlugins(live ? rawP : snapshot);
 const themes = normalizeThemes(live ? rawT : { plugins: snapshot.themes });
+const emptyTheme = themeEmptyCopy(live, themes.length, { live: P.emptyThemes, offline: P.emptyOfflineThemes });
 const price = (n: number, builtin: boolean) => (builtin ? P.builtin : n === 0 ? P.free : `${n} ${P.priceUnit}`);
 ---
 <Base title={P.title} description={P.lead} current="/plugins/">
@@ -42,8 +43,8 @@ const price = (n: number, builtin: boolean) => (builtin ? P.builtin : n === 0 ? 
 
   <section class="wrap block">
     <h2>{P.themesTitle}</h2>
-    {themes.length === 0
-      ? <p class="empty">{P.emptyThemes}</p>
+    {emptyTheme !== null
+      ? <p class="empty">{emptyTheme}</p>
       : <ul class="list">
           {themes.map((x) => (
             <li class="item">

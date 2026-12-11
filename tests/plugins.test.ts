@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { normalizePlugins, normalizeThemes } from '../src/lib/plugins';
+import { normalizePlugins, normalizeThemes, themeEmptyCopy } from '../src/lib/plugins';
 import snapshot from '../src/data/plugins-snapshot.json';
 import { brand } from '../src/brand';
+import { zh } from '../src/i18n/zh';
 
 describe('normalizePlugins', () => {
   it('离线清单三条内置插件都能读出来', () => {
@@ -31,5 +32,22 @@ describe('normalizeThemes', () => {
     const [t] = normalizeThemes({ plugins: [{ id: 't', name: 'T', preview: { light: { bg: '#fff', card: 'red;background:url(x)', accent: '#E8590C' } } }] });
     expect(t.preview.light).toEqual({ bg: '#fff', card: undefined, accent: '#E8590C' });
     expect(t.preview.dark).toBeUndefined();
+  });
+});
+
+describe('themeEmptyCopy', () => {
+  it('#18：回落离线清单且主题为空时，不能沿用「市场还没有上架」的线上断言', () => {
+    const copy = themeEmptyCopy(false, 0, { live: zh.plugins.emptyThemes, offline: zh.plugins.emptyOfflineThemes });
+    expect(copy).toBe(zh.plugins.emptyOfflineThemes);
+    expect(copy).toBe('这份内置离线清单里没有主题。');
+    expect(copy).not.toBe(zh.plugins.emptyThemes);
+    expect(copy).not.toContain('还没有上架');
+  });
+  it('线上接口成功但真的没有主题时，仍保留「市场还没有上架」的空态', () => {
+    expect(themeEmptyCopy(true, 0, { live: zh.plugins.emptyThemes, offline: zh.plugins.emptyOfflineThemes })).toBe(zh.plugins.emptyThemes);
+  });
+  it('有主题时不画空态', () => {
+    expect(themeEmptyCopy(false, 1, { live: zh.plugins.emptyThemes, offline: zh.plugins.emptyOfflineThemes })).toBeNull();
+    expect(themeEmptyCopy(true, 1, { live: zh.plugins.emptyThemes, offline: zh.plugins.emptyOfflineThemes })).toBeNull();
   });
 });
