@@ -30,6 +30,11 @@ export interface Swatch {
   accent?: string;
 }
 
+export interface ThemeEmptyCopies {
+  live: string;
+  offline: string;
+}
+
 const str = (v: unknown): string => (typeof v === 'string' ? v : '');
 /** 官方插件的作者：服务端回的是内部代号 Umbra（或空），页面上显示对外品牌名。 */
 const author = (v: unknown): string => { const a = str(v); return !a || a === brand.codename ? brand.productName : a; };
@@ -62,6 +67,12 @@ export function normalizePlugins(raw: unknown): PluginEntry[] {
       updated: str(o.updated),
     }];
   });
+}
+
+/** 空主题文案必须跟着清单来源走：线上真空才能说市场没上架；离线快照为空只能说明内置清单没有。 */
+export function themeEmptyCopy(live: boolean, count: number, copies: ThemeEmptyCopies): string | null {
+  if (count > 0) return null;
+  return live ? copies.live : copies.offline;
 }
 
 export function normalizeThemes(raw: unknown): ThemeEntry[] {
