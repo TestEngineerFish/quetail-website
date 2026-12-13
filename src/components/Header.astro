@@ -10,7 +10,7 @@ const loginHref = site.accountUrl || '/download/';
 ---
 <header class:list={['hd', variant]}>
   <div class="hd-in">
-    <a class="mark" href="/" aria-label={t.homeLabel}><i aria-hidden="true"></i>{t.brand}</a>
+    <a class="mark" href="/" aria-label={t.homeLabel}><img src="/quetail-logo.png" alt="" width="28" height="28" />{t.brand}</a>
     <nav class="nav" aria-label="主导航">
       {t.site.nav.map((n) => <a href={n.href} aria-current={current === n.href ? 'page' : undefined}>{n.label}</a>)}
     </nav>
@@ -32,7 +32,7 @@ const loginHref = site.accountUrl || '/download/';
   .hd.page { position: sticky; top: 0; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(14px); -webkit-backdrop-filter: saturate(1.4) blur(14px); border-bottom: 1px solid var(--border-soft); }
   .hd-in { max-width: var(--maxw); margin-inline: auto; height: var(--header-h); display: flex; align-items: center; gap: 28px; padding-left: var(--gutter); padding-right: var(--gutter-r); }
   .mark { display: flex; align-items: center; gap: 9px; font-weight: 700; font-size: 19px; letter-spacing: .02em; text-decoration: none; }
-  .mark i { width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #ffb27a, var(--orange) 55%, var(--orange-deep)); box-shadow: 0 0 16px rgba(232, 89, 12, .55); }
+  .mark img { border-radius: 24%; }
   .nav { display: flex; gap: 24px; margin-left: auto; }
   .nav a { text-decoration: none; font-size: 14.5px; color: var(--muted); }
   .nav a:hover, .nav a[aria-current='page'] { color: var(--text); }
