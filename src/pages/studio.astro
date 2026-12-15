@@ -8,7 +8,7 @@ const S = t.studio;
 ---
 <Base title={S.eyebrow} description={S.lead} current="/studio/">
   <div class="wrap page-head">
-    <div class="eyebrow">{S.eyebrow}</div>
+    <img class="studio-wordmark" src="/quetail-studio-wordmark.webp" width="864" height="288" alt={S.eyebrow} />
     <h1 class="pre-line">{S.title}</h1>
     <p class="lead">{S.lead}</p>
     <div><a class="btn btn-primary" href={S.cta.href}>{S.cta.label}</a></div>
@@ -20,6 +20,10 @@ const S = t.studio;
 </Base>
 
 <style>
+  .studio-wordmark { width: min(240px, 76%); height: auto; }
+  @media (prefers-color-scheme: dark) {
+    .studio-wordmark { background: var(--text); border-radius: 12px; padding: 4px 8px; }
+  }
   .points { margin: 9vh auto 12vh; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 32px; }
   .points div { display: flex; flex-direction: column; gap: 8px; }
   .points h2 { font-size: 20px; }
