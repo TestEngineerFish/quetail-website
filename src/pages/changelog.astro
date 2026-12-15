@@ -2,6 +2,7 @@
 // 更新日志：数据在 src/data/changelog.ts。
 import Base from '../layouts/Base.astro';
 import { zh as t } from '../i18n/zh';
+import { brand } from '../brand';
 import { releases } from '../data/changelog';
 
 const fmt = (d: string) => { const [y, m, day] = d.split('-'); return `${y} 年 ${+m} 月 ${+day} 日`; };
@@ -17,7 +18,7 @@ const fmt = (d: string) => { const [y, m, day] = d.split('-'); return `${y} 年 
         <time datetime={r.date}>{fmt(r.date)}</time>
         <div class="body">
           <h2>{r.title}</h2>
-          <p class="apps">{r.apps.map((a) => <span>{a}</span>)}</p>
+          <p class="apps">{r.apps.map((a) => <span>{a === 'Studio' ? brand.studioName : a}</span>)}</p>
           <ul>{r.items.map((i) => <li>{i}</li>)}</ul>
         </div>
       </li>

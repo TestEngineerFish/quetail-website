@@ -17,7 +17,7 @@ export const brand = {
   /** 内部代号：只出现在代码标识符里，页面上不显示。 */
   codename: 'Umbra',
   /** 设计软件的对外名。 */
-  studioName: `${productName} Studio`,
+  studioName: `${productName}工坊`,
 };
 
 /** 把文本里的 {productName} / {displayNameEn} / {studioName} 换成品牌名（法务 Markdown 这类不能写 TS 插值的地方用）。 */

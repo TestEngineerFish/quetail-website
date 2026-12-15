@@ -16,7 +16,7 @@ export const zh = {
       { href: '/features/', label: '功能' },
       { href: '/download/', label: '下载' },
       { href: '/pricing/', label: '定价' },
-      { href: '/studio/', label: 'Studio' },
+      { href: '/studio/', label: B.studioName },
       { href: '/plugins/', label: '插件' },
     ],
     login: '登录',
@@ -291,7 +291,7 @@ export const zh = {
       { key: 'ios', name: 'iPhone 与 iPad', req: 'iOS 16 及以上', action: '在 App Store 获取' },
       { key: 'android', name: 'Android', req: 'Android 移植中', action: '下载 APK' },
     ],
-    studio: { title: '还想自己做设计？', body: `${B.studioName} 是跑在你电脑上的设计软件，稿子存在本地。`, link: `了解${B.studioName}` },
+    studio: { title: '想和 AI 一起改稿？', body: `${B.studioName}可以打开本地目录，和你一起预览文件、编辑设计稿。`, link: `了解${B.studioName}` },
     contactTitle: '加入内测',
     contactBody: '内测名额有限。写上你用的设备和想用它做什么，发到这个邮箱：',
   },
@@ -317,7 +317,7 @@ export const zh = {
     credits: {
       title: '积分能买什么',
       items: [
-        { name: '插件', body: `在${B.studioName} 的插件市场里买断，一次购买一直能用。` },
+        { name: '插件', body: `在${B.studioName}的插件市场里买断，一次购买一直能用。` },
         { name: '额度重置卡', body: '额度用完了等不及重置，用一张马上回满。' },
         { name: '加量包', body: '这一周要多用一点，就加一点。' },
       ],
@@ -333,10 +333,10 @@ export const zh = {
 
   studio: {
     eyebrow: B.studioName,
-    title: '跑在你电脑上的\n设计软件。',
-    lead: '创建和管理设计项目、编辑设计稿。最大的不同是：稿子存在你自己的电脑上。',
+    title: '和 AI 一起，\n在本地改稿。',
+    lead: '打开一个目录，左边和 AI 对话，右边预览和编辑文件。项目和设计稿都保存在你的电脑上。',
     shot: 'studio',
-    shotAlt: `${B.studioName} 界面`,
+    shotAlt: `${B.studioName}界面`,
     points: [
       { title: '一份文件三种身份', body: '设计稿就是 .dc.html：它同时是设计稿、规范出处和能直接运行的原型。' },
       { title: '三种改法', body: '手动选中元素改，选中后让 AI 改，或者直接和 AI 说你要什么。' },
@@ -348,7 +348,7 @@ export const zh = {
 
   plugins: {
     title: '插件与主题',
-    lead: `插件给${B.studioName} 加新的编辑器和工具；主题换掉${B.productName}三端的配色。在客户端的市场里安装或购买。`,
+    lead: `插件给${B.studioName}加新的编辑器和工具；主题换掉${B.productName}三端的配色。在客户端的市场里安装或购买。`,
     pluginsTitle: '插件',
     themesTitle: '主题',
     builtin: '随软件附带',
@@ -411,7 +411,7 @@ export const zh = {
       '长尾雀是一种真实存在的小鸟：只有麻雀大，尾巴却占了身长的一半，一年四季都停在同一片灌木丛里，不吵也不走。这个产品借了它的名字，因为它做的事和这只鸟很像。',
       '「长尾」是长尾需求：那些没有哪个大产品会专门做、却占了你生活一半的小事。「雀」是离人最近的鸟，但不聒噪：没变化它就安静，有结果才来找你。而它停在枝头守着，是它最重要的承诺：到点的事，它自己醒来去做；你的东西，它替你看好：保险箱不登录也能用，在你的设备上加密，服务器上只存它解不开的密文。',
       `英文名 ${B.productNameEn}，que 是雀，tail 是尾巴，合起来还是那只长尾雀。熟了以后，叫它${B.nickname}就行。`,
-      `${B.productName}由一个很小的团队开发，服务端、电脑端、手机端和 Studio 都是自己写的。团队在意两件事：你的数据只用来帮你做事，以及能在本机做完的事尽量不上云。`,
+      `${B.productName}由一个很小的团队开发，服务端、电脑端、手机端和${B.studioName}都是自己写的。团队在意两件事：你的数据只用来帮你做事，以及能在本机做完的事尽量不上云。`,
     ],
     photoAlt: '长尾雀（Carpodacus sibiricus）',
     photoPending: '长尾雀照片待授权',
