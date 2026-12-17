@@ -3,7 +3,7 @@
 
 export const site = {
   /** 服务端（公开接口：插件目录）。构建时取一次；取不到用 src/data/plugins-snapshot.json。 */
-  apiBase: 'https://umbra.tingyusha.xyz',
+  apiBase: 'https://api.quetail.com',
 
   /** 账号中心（右上角「登录」）。Casdoor 10-18 已拍去掉，自建身份层的网页入口还没有 → 先空着，按钮指向下载页。 */
   accountUrl: '',
@@ -11,8 +11,8 @@ export const site = {
   /** 联系邮箱（帮助、内测、法务页共用）。【待填】 */
   contactEmail: '',
 
-  /** ICP 备案号、公安联网备案号（大陆服务器上线必须挂在页脚）。【待填，W3 主体定了再办】 */
-  icp: '',
+  /** 官网备案号按备案系统中的网站条目填写。未取得的公安备案号保持为空。 */
+  icp: '苏ICP备2026048663号-2',
   police: '',
   /** 公安备案号的查询链接里要带的编号（形如 11010802000000）。 */
   policeCode: '',

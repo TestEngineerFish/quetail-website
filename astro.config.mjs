@@ -2,8 +2,8 @@
 import { defineConfig } from 'astro/config';
 import remarkBrand from './src/lib/remark-brand.ts';
 
-// 站点地址：正式域名未定（W2），先由环境变量给；不给就用占位，只影响 canonical / OG / sitemap 里的绝对地址。
-const site = process.env.SITE_URL || 'https://www.tingyusha.xyz';
+// 站点地址：正式站点默认 www，允许独立部署指定地址，用于 canonical / OG / sitemap 里的绝对地址。
+const site = process.env.SITE_URL || 'https://www.quetail.com';
 
 export default defineConfig({
   site,
