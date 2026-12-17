@@ -30,4 +30,4 @@ npm run perf       # 先 build；首页天空 mid 档、4× CPU 节流下量每�
 
 ## 部署
 
-静态产物丢阿里云 OSS + CDN：`OSS_BUCKET=… ./deploy/deploy-oss.sh`（还没跑过，等域名与备案）。
+生产站点为 `https://www.quetail.com`，根域跳转至 www。通过 `npm run verify` 后将 dist 静态产物部署到站点的版本目录，再切换 `/var/www/quetail/current`。不把密钥或安装包随源码部署。
