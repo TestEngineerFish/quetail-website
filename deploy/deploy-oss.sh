@@ -2,7 +2,7 @@
 # 把 dist/ 发到阿里云 OSS（前面挂 CDN）。还没跑过 —— 域名（W2）和备案（W3）定了才上线。
 #
 # 前置：装 ossutil 2.x 并配好凭证（ossutil config），建好 bucket 并开静态网站托管（默认首页 index.html、404 页 404.html）。
-# 用法：OSS_BUCKET=umbra-web ./deploy/deploy-oss.sh
+# 用法：OSS_BUCKET=example-bucket ./deploy/deploy-oss.sh
 #
 # 缓存策略：
 # - HTML：no-cache（每次回源校验，发版立即生效）
