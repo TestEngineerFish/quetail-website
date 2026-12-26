@@ -1,9 +1,6 @@
-# UmbraWebsite · Umbra 官网
+# 长尾雀官网
 
-Umbra 的门户网站。首页是一次「下潜」：从日落海平面一路滚到海底，每一层讲一个能力；
-功能子页是苹果式叙事（截图钉住、章节逐段亮）；另有下载、定价、Studio、插件、更新日志、帮助、法务页。
-
-方案与取舍见 `Geek/doc/官网(门户网站)-调研与设计草案.md`。
+长尾雀（Quetail）的产品官网，提供功能介绍、下载、定价、插件、更新日志、帮助和法务页面。构建时如果无法读取插件目录，网站会使用仓内的离线快照。
 
 ## 跑起来
 
@@ -27,6 +24,10 @@ npm run perf       # 先 build；首页天空 mid 档、4× CPU 节流下量每�
 | 颜色 | **别手改** `src/styles/tokens.css`：设计包升版后 `npm run tokens` |
 | 首页天空场景 | `src/scripts/sky/scene.ts`（画）· `layers.ts`（分层表 LAYERS，段数只由它决定）· `textures.ts`（启动时生成的云 / 银河贴图）· `tier.ts`（设备分档）· `shared/camera.ts`（滚动 → 相机） |
 | 分享卡片 | `npm run build && node scripts/og.mjs` → `public/og.jpg` |
+
+## 更新设计令牌
+
+默认读取 `../../Shared/doc/design/quetail/quetail-tokens.json`。独立检出可以执行 `npm run tokens -- <文件路径>`，也可以设置 `QUETAIL_TOKENS_PATH`。命令行路径优先。构建直接使用仓内 CSS。
 
 ## 部署
 

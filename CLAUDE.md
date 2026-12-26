@@ -1,4 +1,4 @@
-# UmbraWebsite 开发约定
+# 长尾雀官网开发约定
 
 1. **文案只在 `src/i18n/zh.ts`**，模板里不写死中文（英文版以后加 `en.ts`）。只写**已经上线**的能力；写之前回各仓代码 / `doc/` 状态行核一遍。
 2. **颜色只用 tokens**（`src/styles/tokens.css` 由 `npm run tokens` 从设计包生成）。唯一例外是首页海洋世界：它不跟明暗主题，颜色写在 `index.astro` 与 `scene.ts` 里。

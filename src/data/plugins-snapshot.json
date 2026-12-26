@@ -1,11 +1,11 @@
 {
-  "_note": "离线清单：构建时连不上服务端就用它。内容 = 服务端 plugins.py DEFAULT_PLUGINS（2026-10-11 种子）去掉 tools 细节。",
+  "_note": "离线清单：构建时连不上服务端就用它。内置插件用 Quetail 目录标识，署名由官网品牌配置提供。",
   "plugins": [
-    { "id": "com.umbra.markdown", "name": "Markdown 编辑", "author": "Umbra", "version": "1.0.0", "price": 0, "builtin": true,
+    { "id": "com.quetail.markdown", "name": "Markdown 编辑", "version": "1.0.0", "price": 0, "builtin": true,
       "brief": "渲染阅读、源码分栏；AI 能按节读、按节改。", "formats": [".md", ".markdown"], "updated": "9 月 26 日" },
-    { "id": "com.umbra.code", "name": "代码与文本", "author": "Umbra", "version": "1.0.0", "price": 0, "builtin": true,
+    { "id": "com.quetail.code", "name": "代码与文本", "version": "1.0.0", "price": 0, "builtin": true,
       "brief": "语法高亮、行号、直接改；选中几行连同行号带进会话。", "formats": [".ts", ".js", ".py", ".css", ".sh", ".yml", "…"], "updated": "9 月 28 日" },
-    { "id": "com.umbra.html", "name": "网页预览", "author": "Umbra", "version": "1.0.0", "price": 0, "builtin": true,
+    { "id": "com.quetail.html", "name": "网页预览", "version": "1.0.0", "price": 0, "builtin": true,
       "brief": "渲染普通网页；点一个元素把它的 HTML 带给 AI。", "formats": [".html", ".htm"], "updated": "9 月 29 日" }
   ],
   "themes": []
